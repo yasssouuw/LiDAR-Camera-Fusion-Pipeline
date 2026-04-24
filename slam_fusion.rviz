@@ -1,0 +1,74 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Map
+      Enabled: true
+      Name: Map (SLAM)
+      Topic:
+        Topic: /map
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+      Color Scheme: map
+      Draw Behind: false
+      Alpha: 0.8
+
+    - Class: rviz_default_plugins/RobotModel
+      Enabled: true
+      Name: RobotModel
+      Description Topic:
+        Topic: /robot_description
+
+    - Class: rviz_default_plugins/TF
+      Enabled: false
+      Name: TF
+
+    - Class: rviz_default_plugins/LaserScan
+      Enabled: true
+      Name: LaserScan
+      Topic:
+        Topic: /scan
+        Reliability Policy: Best Effort
+      Color: 1; 0; 0
+      Size (m): 0.04
+      Alpha: 1.0
+
+    - Class: rviz_default_plugins/PointCloud2
+      Enabled: true
+      Name: Nuage coloré
+      Topic:
+        Topic: /fused_cloud
+        Reliability Policy: Best Effort
+      Color Transformer: RGB8
+      Size (m): 0.04
+      Alpha: 1.0
+
+    - Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Name: Obstacles
+      Topic:
+        Topic: /obstacles
+        Reliability Policy: Reliable
+
+    - Class: rviz_default_plugins/Image
+      Enabled: true
+      Name: Caméra + détection
+      Topic:
+        Topic: /detection_image
+        Reliability Policy: Best Effort
+
+  Global Options:
+    Background Color: 30; 30; 30
+    Fixed Frame: map
+    Frame Rate: 30
+
+Views:
+  Current:
+    Class: rviz_default_plugins/TopDownOrtho
+    Scale: 80
+    Target Frame: base_footprint
